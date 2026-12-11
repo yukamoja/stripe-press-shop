@@ -1,0 +1,45 @@
+{% extends 'layouts/main.html' %}
+
+{% block content %}
+{% if not error %}
+<div class="row justify-content-md-center">
+  <div class="col-6">
+    <div class="text-center mt-40">
+      <h1>
+        Checkout — Stripe Press
+      </h1>
+      <h5 class="text-secondary">
+        {{ title }}
+      </h5>
+      <hr class="mt-40">
+      <div class="mt-20 text-info">
+        Total due: $<span class="amount" data-amount="{{ amount }}"></span>
+      </div>
+    </div>
+    <div class="card box-shadow mt-40">
+      <div class="card-body">
+        <form id="payment-form"
+              data-publishable-key="{{ publishable_key }}"
+              data-item-id="{{ item_id }}">
+          <div>
+            <label for="email">Email address</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="you@email.com">
+          </div>
+          <div id="payment-element" class="mt-20"></div>
+          <div id="payment-message" class="alert alert-danger mt-20 d-none" role="alert"></div>
+          <div class="mt-20">
+            <button id="submit" type="submit" class="btn btn-lg btn-block btn-primary">
+              <span id="button-text">Pay $<span class="amount" data-amount="{{ amount }}"></span></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="/js/checkout.js"></script>
+{% endblock %}

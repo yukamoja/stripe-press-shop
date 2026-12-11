@@ -1,0 +1,53 @@
+{% extends 'layouts/main.html' %}
+
+{% block content %}
+{% if not error %}
+<main class="row justify-content-md-center">
+  <div class="col-6">
+    {% if status == 'succeeded' %}
+      <div class="mt-40 text-center text-success">
+        <h1>
+          <i class="far fa-check-circle"></i>
+          Success!
+        </h1>
+        <p class="text-secondary">Thank you for your purchase.</p>
+      </div>
+
+      <div class="card box-shadow mt-40">
+        <div class="card-body">
+          <h5 class="card-title">Order Confirmation</h5>
+          <hr>
+          {% if item_title %}
+            <p><strong>Item:</strong> {{ item_title }}</p>
+          {% endif %}
+          <p>
+            <strong>Total Paid:</strong>
+            $<span class="amount" data-amount="{{ amount }}"></span> {{ currency }}
+          </p>
+          <p class="mb-0">
+            <strong>Payment Intent ID:</strong>
+            <code>{{ payment_intent_id }}</code>
+          </p>
+        </div>
+      </div>
+
+    {% elif status == 'processing' %}
+      <div class="mt-40 text-center text-info">
+        <h1>Payment Processing</h1>
+        <p>Your payment is being processed. Payment Intent ID: <code>{{ payment_intent_id }}</code></p>
+      </div>
+
+    {% else %}
+      <div class="mt-40 text-center text-danger">
+        <h1>Payment Not Completed</h1>
+        <p>Status: {{ status }}</p>
+      </div>
+    {% endif %}
+
+    <div class="mt-40 text-center">
+      <a href="/" class="btn btn-primary">Back to Store</a>
+    </div>
+  </div>
+</main>
+{% endif %}
+{% endblock %}
